@@ -414,35 +414,34 @@ body{
 .enter-gallery-btn{ display:none; }
 .enter-gallery-btn.show{ display:inline-block; animation:appear .5s ease; }
 
-/* PAGE 6: INFINITE GALLERY */
+/* PAGE 6: INFINITE PERSONAL PHOTO GALLERY */
 .gallery-page{ display:block; padding:45px 0; overflow:hidden; text-align:center; }
 .gallery-heading{ padding:20px; }
 .gallery-heading h2{ font-family:"Pacifico",cursive; font-weight:normal; color:var(--neon-pink-soft); font-size:clamp(30px,7vw,48px); margin:8px; text-shadow:0 0 18px rgba(255,59,141,.55); }
 .gallery-heading p{ color:var(--text-muted); line-height:1.7; margin:12px auto 30px; padding:0 15px; }
-.gallery-track{ display:flex; width:max-content; gap:20px; margin:22px 0; }
-.gallery-track.left{ animation:galleryLeft 32s linear infinite; }
-.gallery-track.right{ animation:galleryRight 36s linear infinite; }
+.gallery-track{ display:flex; width:max-content; gap:16px; margin:22px 0; }
+.gallery-track.left{ animation:galleryLeft 58s linear infinite; }
+.gallery-track.right{ animation:galleryRight 64s linear infinite; }
 .gallery-track:hover{ animation-play-state:paused; }
-.gallery-photo{ width:250px; height:310px; border-radius:24px; overflow:hidden; position:relative; border:2px solid rgba(255,59,141,.55); box-shadow:0 12px 35px rgba(0,0,0,.65), 0 0 20px rgba(255,59,141,.2); flex-shrink:0; transition:.5s; }
-.gallery-photo img{ width:100%; height:100%; object-fit:cover; transition:transform .8s; }
-.gallery-photo:hover{ transform:translateY(-12px) scale(1.04); box-shadow:0 18px 40px rgba(0,0,0,.75), 0 0 30px rgba(255,59,141,.55); }
-.gallery-photo:hover img{ transform:scale(1.12); }
-.photo-caption{ position:absolute; bottom:0; width:100%; padding:24px 8px 15px; color:white; font-weight:bold; background:linear-gradient(transparent, rgba(16,3,10,.85)); }
+.gallery-photo{ width:205px; height:320px; border-radius:22px; overflow:hidden; position:relative; background:#160d19; border:2px solid rgba(255,120,180,.65); box-shadow:0 12px 35px rgba(0,0,0,.65), 0 0 20px rgba(255,59,141,.2); flex-shrink:0; transition:.45s; }
+.gallery-photo img{ display:block; width:100%; height:100%; object-fit:contain; object-position:center; background:#160d19; transition:transform .8s; }
+.gallery-photo:hover{ transform:translateY(-8px) scale(1.025); box-shadow:0 18px 40px rgba(0,0,0,.75), 0 0 30px rgba(255,59,141,.55); }
+.gallery-photo:hover img{ transform:scale(1.035); }
+.photo-caption{ position:absolute; bottom:0; left:0; width:100%; padding:26px 8px 13px; color:white; font-size:13px; font-weight:bold; text-align:center; background:linear-gradient(transparent, rgba(16,3,10,.9)); }
 .gallery-note{ margin:30px 15px; color:var(--neon-pink-soft); font-family:"Pacifico",cursive; font-size:23px; text-shadow:0 0 14px rgba(255,59,141,.5); }
 .gallery-footer{ margin:30px 0; }
 @keyframes galleryLeft{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
 @keyframes galleryRight{ from{ transform:translateX(-50%); } to{ transform:translateX(0); } }
 
-/* PAGE 7: PHOTO MAGIC */
+/* PAGE 7: PHOTO MAGIC — responsive memory wall, full portraits preserved */
 .magic-title{ font-family:"Pacifico",cursive; font-weight:normal; color:var(--neon-pink-soft); font-size:30px; margin-bottom:20px; text-shadow:0 0 14px rgba(255,59,141,.55); }
-.magic-gallery{ height:330px; display:flex; justify-content:center; align-items:center; position:relative; margin:25px auto; }
-.magic-photo{ width:190px; height:250px; position:absolute; border:5px solid #fff5f9; border-radius:20px; overflow:hidden; box-shadow:0 15px 38px rgba(0,0,0,.7), 0 0 22px rgba(255,59,141,.35); animation:photoFloat 4s ease-in-out infinite; transition:.5s; }
-.magic-photo img{ width:100%; height:100%; object-fit:cover; }
-.photo-one{ transform:rotate(-13deg) translateX(-105px); animation-delay:0s; }
-.photo-two{ z-index:2; transform:translateY(-12px); animation-delay:.5s; }
-.photo-three{ transform:rotate(13deg) translateX(105px); animation-delay:1s; }
-.magic-photo:hover{ z-index:5; scale:1.1; box-shadow:0 18px 42px rgba(0,0,0,.8), 0 0 32px rgba(255,59,141,.65); }
-@keyframes photoFloat{ 0%,100%{ translate:0 0; } 50%{ translate:0 -12px; } }
+.magic-gallery{ width:100%; max-width:570px; height:auto; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; position:relative; margin:25px auto; }
+.magic-photo{ min-width:0; width:100%; aspect-ratio:3 / 4.4; position:relative; margin:0; border:4px solid #fff5f9; border-radius:17px; overflow:hidden; background:#160d19; box-shadow:0 12px 28px rgba(0,0,0,.55), 0 0 18px rgba(255,59,141,.25); transition:transform .35s, box-shadow .35s; }
+.magic-photo img{ display:block; width:100%; height:100%; object-fit:contain; object-position:center; background:#160d19; }
+.magic-photo figcaption{ position:absolute; left:0; right:0; bottom:0; padding:24px 6px 9px; color:#fff; font-size:11px; font-weight:700; text-align:center; background:linear-gradient(transparent,rgba(16,3,10,.88)); }
+.magic-photo:hover{ z-index:2; transform:translateY(-5px) scale(1.025); box-shadow:0 18px 34px rgba(0,0,0,.7), 0 0 26px rgba(255,59,141,.45); }
+@media(min-width:520px){ .magic-gallery{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; } }
+@media(max-width:390px){ .gallery-photo{ width:178px; height:280px; } .magic-gallery{ gap:10px; } .magic-photo{ border-width:3px; } }
 
 /* PAGE 8: ASLI BFF AWARDS (YOUR NEW INTERACTIVE ROAST PAGE) */
 #pageAwards { font-family: 'Poppins', sans-serif; }
@@ -565,10 +564,6 @@ body{
   .welcome-card,.message-card,.challenge-card,.question-card,.balloon-game-card,.magic-card,.wheel-card,.final-card{ padding:34px 18px; }
   .gallery-photo{ width:190px; height:250px; }
   .gallery-track{ gap:12px; }
-  .magic-photo{ width:145px; height:210px; }
-  .photo-one{ transform:rotate(-13deg) translateX(-75px); }
-  .photo-three{ transform:rotate(13deg) translateX(75px); }
-  .magic-gallery{ height:280px; }
   .certificate-border{ padding:30px 12px; }
   .wheel-wrapper{ width:240px; height:240px; }
   .slice-1{ transform:rotate(30deg) translate(-12px,-88px); }
@@ -853,27 +848,15 @@ body{
   </div>
 
   <div class="gallery-track left">
-    <div class="gallery-photo"><img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=600" alt="Memories"><div class="photo-caption">Beautiful Moments ♡</div></div>
-    <div class="gallery-photo"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600" alt="Friends"><div class="photo-caption">Forever Friends</div></div>
-    <div class="gallery-photo"><img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=600" alt="Celebration"><div class="photo-caption">Happy Times ✨</div></div>
-    <div class="gallery-photo"><img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=600" alt="Together"><div class="photo-caption">Together ♡</div></div>
-    <!-- DUPLICATED -->
-    <div class="gallery-photo"><img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=600" alt="Memories"><div class="photo-caption">Beautiful Moments ♡</div></div>
-    <div class="gallery-photo"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600" alt="Friends"><div class="photo-caption">Forever Friends</div></div>
-    <div class="gallery-photo"><img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=600" alt="Celebration"><div class="photo-caption">Happy Times ✨</div></div>
-    <div class="gallery-photo"><img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=600" alt="Together"><div class="photo-caption">Together ♡</div></div>
+    <div class="gallery-photo"><img src="photos/mahek-01.jpg" alt="Mahek memory 1" loading="lazy"><div class="photo-caption">Little Moments ♡</div></div><div class="gallery-photo"><img src="photos/mahek-02.jpg" alt="Mahek memory 2" loading="lazy"><div class="photo-caption">Forever Smiles ✨</div></div><div class="gallery-photo"><img src="photos/mahek-03.jpg" alt="Mahek memory 3" loading="lazy"><div class="photo-caption">Sweet Memories</div></div><div class="gallery-photo"><img src="photos/mahek-04.jpg" alt="Mahek memory 4" loading="lazy"><div class="photo-caption">A Beautiful Day</div></div><div class="gallery-photo"><img src="photos/mahek-05.jpg" alt="Mahek memory 5" loading="lazy"><div class="photo-caption">Cute & Cozy</div></div><div class="gallery-photo"><img src="photos/mahek-06.jpg" alt="Mahek memory 6" loading="lazy"><div class="photo-caption">Sunshine Memories ☀️</div></div><div class="gallery-photo"><img src="photos/mahek-07.jpg" alt="Mahek memory 7" loading="lazy"><div class="photo-caption">Simply Special</div></div><div class="gallery-photo"><img src="photos/mahek-08.jpg" alt="Mahek memory 8" loading="lazy"><div class="photo-caption">Flower Power 🌸</div></div><div class="gallery-photo"><img src="photos/mahek-09.jpg" alt="Mahek memory 9" loading="lazy"><div class="photo-caption">Birthday Elegance</div></div><div class="gallery-photo"><img src="photos/mahek-10.jpg" alt="Mahek memory 10" loading="lazy"><div class="photo-caption">Always Shine ✨</div></div>
+    <!-- Exact duplicate set keeps the infinite scroll seamless -->
+    <div class="gallery-photo"><img src="photos/mahek-01.jpg" alt="Mahek memory 1" loading="lazy"><div class="photo-caption">Little Moments ♡</div></div><div class="gallery-photo"><img src="photos/mahek-02.jpg" alt="Mahek memory 2" loading="lazy"><div class="photo-caption">Forever Smiles ✨</div></div><div class="gallery-photo"><img src="photos/mahek-03.jpg" alt="Mahek memory 3" loading="lazy"><div class="photo-caption">Sweet Memories</div></div><div class="gallery-photo"><img src="photos/mahek-04.jpg" alt="Mahek memory 4" loading="lazy"><div class="photo-caption">A Beautiful Day</div></div><div class="gallery-photo"><img src="photos/mahek-05.jpg" alt="Mahek memory 5" loading="lazy"><div class="photo-caption">Cute & Cozy</div></div><div class="gallery-photo"><img src="photos/mahek-06.jpg" alt="Mahek memory 6" loading="lazy"><div class="photo-caption">Sunshine Memories ☀️</div></div><div class="gallery-photo"><img src="photos/mahek-07.jpg" alt="Mahek memory 7" loading="lazy"><div class="photo-caption">Simply Special</div></div><div class="gallery-photo"><img src="photos/mahek-08.jpg" alt="Mahek memory 8" loading="lazy"><div class="photo-caption">Flower Power 🌸</div></div><div class="gallery-photo"><img src="photos/mahek-09.jpg" alt="Mahek memory 9" loading="lazy"><div class="photo-caption">Birthday Elegance</div></div><div class="gallery-photo"><img src="photos/mahek-10.jpg" alt="Mahek memory 10" loading="lazy"><div class="photo-caption">Always Shine ✨</div></div>
   </div>
 
   <div class="gallery-track right">
-    <div class="gallery-photo"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600" alt="Lights"><div class="photo-caption">Little Celebrations</div></div>
-    <div class="gallery-photo"><img src="https://images.unsplash.com/photo-1504198322253-cfa87a0ff25f?w=600" alt="Balloons"><div class="photo-caption">Birthday Vibes 🎈</div></div>
-    <div class="gallery-photo"><img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=600" alt="Party"><div class="photo-caption">Special Days</div></div>
-    <div class="gallery-photo"><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600" alt="Cake"><div class="photo-caption">Sweet Memories 🍰</div></div>
-    <!-- DUPLICATED -->
-    <div class="gallery-photo"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600" alt="Lights"><div class="photo-caption">Little Celebrations</div></div>
-    <div class="gallery-photo"><img src="https://images.unsplash.com/photo-1504198322253-cfa87a0ff25f?w=600" alt="Balloons"><div class="photo-caption">Birthday Vibes 🎈</div></div>
-    <div class="gallery-photo"><img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=600" alt="Party"><div class="photo-caption">Special Days</div></div>
-    <div class="gallery-photo"><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600" alt="Cake"><div class="photo-caption">Sweet Memories 🍰</div></div>
+    <div class="gallery-photo"><img src="photos/mahek-01.jpg" alt="Mahek memory 1" loading="lazy"><div class="photo-caption">Little Moments ♡</div></div><div class="gallery-photo"><img src="photos/mahek-02.jpg" alt="Mahek memory 2" loading="lazy"><div class="photo-caption">Forever Smiles ✨</div></div><div class="gallery-photo"><img src="photos/mahek-03.jpg" alt="Mahek memory 3" loading="lazy"><div class="photo-caption">Sweet Memories</div></div><div class="gallery-photo"><img src="photos/mahek-04.jpg" alt="Mahek memory 4" loading="lazy"><div class="photo-caption">A Beautiful Day</div></div><div class="gallery-photo"><img src="photos/mahek-05.jpg" alt="Mahek memory 5" loading="lazy"><div class="photo-caption">Cute & Cozy</div></div><div class="gallery-photo"><img src="photos/mahek-06.jpg" alt="Mahek memory 6" loading="lazy"><div class="photo-caption">Sunshine Memories ☀️</div></div><div class="gallery-photo"><img src="photos/mahek-07.jpg" alt="Mahek memory 7" loading="lazy"><div class="photo-caption">Simply Special</div></div><div class="gallery-photo"><img src="photos/mahek-08.jpg" alt="Mahek memory 8" loading="lazy"><div class="photo-caption">Flower Power 🌸</div></div><div class="gallery-photo"><img src="photos/mahek-09.jpg" alt="Mahek memory 9" loading="lazy"><div class="photo-caption">Birthday Elegance</div></div><div class="gallery-photo"><img src="photos/mahek-10.jpg" alt="Mahek memory 10" loading="lazy"><div class="photo-caption">Always Shine ✨</div></div>
+    <!-- Exact duplicate set keeps the infinite scroll seamless -->
+    <div class="gallery-photo"><img src="photos/mahek-01.jpg" alt="Mahek memory 1" loading="lazy"><div class="photo-caption">Little Moments ♡</div></div><div class="gallery-photo"><img src="photos/mahek-02.jpg" alt="Mahek memory 2" loading="lazy"><div class="photo-caption">Forever Smiles ✨</div></div><div class="gallery-photo"><img src="photos/mahek-03.jpg" alt="Mahek memory 3" loading="lazy"><div class="photo-caption">Sweet Memories</div></div><div class="gallery-photo"><img src="photos/mahek-04.jpg" alt="Mahek memory 4" loading="lazy"><div class="photo-caption">A Beautiful Day</div></div><div class="gallery-photo"><img src="photos/mahek-05.jpg" alt="Mahek memory 5" loading="lazy"><div class="photo-caption">Cute & Cozy</div></div><div class="gallery-photo"><img src="photos/mahek-06.jpg" alt="Mahek memory 6" loading="lazy"><div class="photo-caption">Sunshine Memories ☀️</div></div><div class="gallery-photo"><img src="photos/mahek-07.jpg" alt="Mahek memory 7" loading="lazy"><div class="photo-caption">Simply Special</div></div><div class="gallery-photo"><img src="photos/mahek-08.jpg" alt="Mahek memory 8" loading="lazy"><div class="photo-caption">Flower Power 🌸</div></div><div class="gallery-photo"><img src="photos/mahek-09.jpg" alt="Mahek memory 9" loading="lazy"><div class="photo-caption">Birthday Elegance</div></div><div class="gallery-photo"><img src="photos/mahek-10.jpg" alt="Mahek memory 10" loading="lazy"><div class="photo-caption">Always Shine ✨</div></div>
   </div>
 
   <div class="gallery-note">"Be Always Happy, Mahek!" ♡</div>
@@ -892,9 +875,16 @@ body{
     <h1>Little Moments...</h1>
     <h2 class="magic-title">Big Memories ♡</h2>
     <div class="magic-gallery">
-      <div class="magic-photo photo-one"><img src="photos/photo1.jpg" alt="Memory 1"></div>
-      <div class="magic-photo photo-two"><img src="photos/photo2.jpg" alt="Memory 2"></div>
-      <div class="magic-photo photo-three"><img src="photos/photo3.jpg" alt="Memory 3"></div>
+      <figure class="magic-photo"><img src="photos/mahek-01.jpg" alt="Mahek memory 1" loading="lazy"><figcaption>Little Moments ♡</figcaption></figure>
+      <figure class="magic-photo"><img src="photos/mahek-02.jpg" alt="Mahek memory 2" loading="lazy"><figcaption>Forever Smiles ✨</figcaption></figure>
+      <figure class="magic-photo"><img src="photos/mahek-03.jpg" alt="Mahek memory 3" loading="lazy"><figcaption>Sweet Memories</figcaption></figure>
+      <figure class="magic-photo"><img src="photos/mahek-04.jpg" alt="Mahek memory 4" loading="lazy"><figcaption>A Beautiful Day</figcaption></figure>
+      <figure class="magic-photo"><img src="photos/mahek-05.jpg" alt="Mahek memory 5" loading="lazy"><figcaption>Cute & Cozy</figcaption></figure>
+      <figure class="magic-photo"><img src="photos/mahek-06.jpg" alt="Mahek memory 6" loading="lazy"><figcaption>Sunshine Memories ☀️</figcaption></figure>
+      <figure class="magic-photo"><img src="photos/mahek-07.jpg" alt="Mahek memory 7" loading="lazy"><figcaption>Simply Special</figcaption></figure>
+      <figure class="magic-photo"><img src="photos/mahek-08.jpg" alt="Mahek memory 8" loading="lazy"><figcaption>Flower Power 🌸</figcaption></figure>
+      <figure class="magic-photo"><img src="photos/mahek-09.jpg" alt="Mahek memory 9" loading="lazy"><figcaption>Birthday Elegance</figcaption></figure>
+      <figure class="magic-photo"><img src="photos/mahek-10.jpg" alt="Mahek memory 10" loading="lazy"><figcaption>Always Shine ✨</figcaption></figure>
     </div>
     <p class="description">Some moments become memories, and some memories become forever special. ✨</p>
     <button class="neon-action" onclick="showPageAwards()">Next Surprise →</button>
